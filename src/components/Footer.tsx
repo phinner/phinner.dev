@@ -51,6 +51,7 @@ export function Footer() {
           </Show>
         </span>
         <div class={styles.footActions}>
+          <Contact name="call" compact />
           <Contact name="mail" compact />
           <Contact name="github" compact />
           <Contact name="twitter" compact />

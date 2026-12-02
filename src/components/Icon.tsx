@@ -52,6 +52,18 @@ export function BuildingIcon(props: { class?: string }) {
   );
 }
 
+// Source: https://lucide.dev/icons/calendar
+export function CalendarIcon() {
+  return (
+    <svg aria-hidden="true" {...LUCIDE_SVG_PROPS}>
+      <path d="M8 2v4" />
+      <path d="M16 2v4" />
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M3 10h18" />
+    </svg>
+  );
+}
+
 // Source: https://lucide.dev/icons/chevron-left
 export function ChevronLeftIcon(props: { class?: string }) {
   return (

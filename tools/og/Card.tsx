@@ -88,8 +88,8 @@ export function cardKeys(): OgCardKey[] {
 
 const siteCopy = {
   home: {
-    en: { title: "Phinner", subtitle: "Full-stack developer · Belgium" },
-    fr: { title: "Phinner", subtitle: "Développeur full-stack · Belgique" },
+    en: { title: "Phinner", subtitle: "Software developer · Belgium" },
+    fr: { title: "Phinner", subtitle: "Développeur logiciel · Belgique" },
   },
   projects: {
     en: {

@@ -2,7 +2,7 @@
 title: RTeam
 description: Web app for a repair business, with a public website and a platform for managing repairs.
 role: Full-stack developer
-tags: [React Router, TypeScript, SQL]
+tags: [React Router, TypeScript, Effect, SQL]
 period:
   start: 2026-06
   end: now

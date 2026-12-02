@@ -1,4 +1,5 @@
 .profile {
+  container-type: inline-size;
   padding: var(--pad);
   display: grid;
   gap: 1rem;
@@ -19,10 +20,9 @@
 .profile .role {
   margin-top: 0.625rem;
   line-height: 1.5;
-  font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: 600;
   font-size: var(--text-body);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -43,6 +43,23 @@
   flex-wrap: wrap;
   gap: 0.625rem;
   margin-top: 0.25rem;
+}
+
+/* Keep the icon buttons together so they wrap as one group. */
+.socials {
+  display: flex;
+  gap: 0.625rem;
+}
+
+/* Wide enough for every contact on one row (FR label included), else stack the CTA. */
+@container (max-width: 42rem) {
+  .contacts {
+    justify-content: center;
+  }
+
+  .contacts .primary {
+    flex-basis: 100%;
+  }
 }
 
 @media (max-width: 26rem) {

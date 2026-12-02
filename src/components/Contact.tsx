@@ -2,10 +2,19 @@ import { Dynamic, Portal } from "@solidjs/web";
 import { type Component, createSignal, onCleanup, type ParentProps, Show } from "solid-js";
 import shared from "../styles/shared.module.css";
 import styles from "./Contact.module.css";
-import { DiscordIcon, GitHubIcon, MailIcon, XAkaTwitterIcon } from "./Icon";
+import { CalendarIcon, DiscordIcon, GitHubIcon, MailIcon, XAkaTwitterIcon } from "./Icon";
 import { type Content, useLanguage } from "./LanguageProvider";
 
+type Label = string | Content<string>;
+
 const contacts = {
+  call: {
+    href: "https://cal.com/phinner/15min",
+    icon: CalendarIcon,
+    // The handle reads as a full label, so it needs no "name: " prefix.
+    handle: { en: "Book a call", fr: "Prenez rendez-vous" },
+    accent: true,
+  },
   github: {
     href: "https://github.com/phinner",
     icon: GitHubIcon,
@@ -24,7 +33,10 @@ const contacts = {
     handle: "contact@phinner.dev",
     name: { en: "Email", fr: "E-mail" },
   },
-};
+} satisfies Record<
+  string,
+  { href: string; icon: Component; handle: Label; name?: Label; accent?: boolean }
+>;
 
 const discordHandle = "@phinner";
 const copyContent = {
@@ -58,23 +70,28 @@ function Face(props: ParentProps<{ icon: Component; compact?: boolean }>) {
   );
 }
 
-export function Contact(props: { name: keyof typeof contacts; compact?: boolean }) {
+export function Contact(props: { name: keyof typeof contacts; compact?: boolean; class?: string }) {
   const { language } = useLanguage();
   const contact = () => contacts[props.name];
-  const name = () => {
-    const label = contact().name;
-    return typeof label === "string" ? label : label[language()];
+  const localize = (label: Label) => (typeof label === "string" ? label : label[language()]);
+  const handle = () => localize(contact().handle);
+  const label = () => {
+    const current = contact();
+    return "name" in current ? `${localize(current.name)}: ${handle()}` : handle();
   };
   return (
     <a
       href={contact().href}
-      class={buttonClass(props.compact, props.name === "mail")}
-      aria-label={`${name()}: ${contact().handle}`}
+      class={{
+        ...buttonClass(props.compact, "accent" in contact()),
+        [props.class ?? ""]: !!props.class,
+      }}
+      aria-label={label()}
       target="_blank"
       rel="noopener noreferrer"
     >
       <Face icon={contact().icon} compact={props.compact}>
-        <span>{contact().handle}</span>
+        <span>{handle()}</span>
       </Face>
     </a>
   );
@@ -127,7 +144,6 @@ export function DiscordContact(props: { compact?: boolean }) {
             class={styles.toast}
             data-visible={status() === "idle" ? "false" : "true"}
             role="status"
-            aria-hidden={status() === "idle" ? "true" : "false"}
           >
             {message()}
           </div>

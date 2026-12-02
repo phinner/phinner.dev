@@ -72,7 +72,8 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 40rem) {
+/* Stack before the copyright gets squeezed by the six action buttons. */
+@media (max-width: 48rem) {
   .footer .wrap {
     flex-direction: column-reverse;
   }

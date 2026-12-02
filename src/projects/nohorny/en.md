@@ -1,7 +1,7 @@
 ---
 title: NoHorny
 description: Automated image moderation for Mindustry game servers.
-tags: [Java, Spring Boot, Machine learning]
+tags: [Java, Spring Boot, Machine learning, SQL]
 landing: built
 order: 1
 image:
