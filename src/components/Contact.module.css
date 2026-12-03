@@ -14,17 +14,14 @@
   font-size: var(--text-ui);
   pointer-events: none;
   opacity: 0;
-  visibility: hidden;
   transform: translateY(calc(100% + 1rem));
   transition:
     transform 200ms ease,
-    opacity 200ms ease,
-    visibility 200ms;
+    opacity 200ms ease;
 }
 
 .toast[data-visible="true"] {
   opacity: 1;
-  visibility: visible;
   transform: translateY(0);
 }
 
@@ -36,7 +33,8 @@
 }
 
 @media (max-width: 26rem) {
-  .contact .face {
+  /* The element selector outranks the shared `.btn > .face` padding and size. */
+  .contact:is(a, button) .face {
     padding-inline: 0.75rem;
     font-size: 0.875rem;
   }

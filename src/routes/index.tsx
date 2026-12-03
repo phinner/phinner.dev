@@ -21,14 +21,14 @@ export default function Home() {
       built: "Things I built",
       allProjects: "See all",
       openSource: "Open source",
-      description: "Full-stack developer | Belgium",
+      description: "Software developer | Belgium",
     },
     fr: {
       work: "Mon expérience",
       built: "Mes projets",
       allProjects: "Voir tout",
       openSource: "Open source",
-      description: "Développeur full-stack | Belgique",
+      description: "Développeur logiciel | Belgique",
     },
   };
 
