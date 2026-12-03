@@ -10,6 +10,8 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   border-radius: 1rem;
+  /* Chromium rings a focused <svg> on click too; only keyboard focus should show one. */
+  outline: none;
 }
 
 .logo:focus-visible {
