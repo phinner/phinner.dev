@@ -10,6 +10,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { type Content, LanguageProvider, useLanguage } from "./components/LanguageProvider";
 import { NavigationTransitions } from "./components/NavigationTransitions";
+import { OverlayScrollbar } from "./components/OverlayScrollbar";
 import Home from "./routes/index";
 import NotFound from "./routes/NotFound";
 import Project from "./routes/projects/[name]";
@@ -18,9 +19,14 @@ import Projects from "./routes/projects/index";
 const Router = createRouter({
   routes: [
     { path: "/", component: Home },
-    { path: "/projects", component: Projects },
-    { path: "/projects/:name", component: Project },
-    { path: "*404", component: NotFound },
+    {
+      component: Shell,
+      children: [
+        { path: "/projects", component: Projects },
+        { path: "/projects/:name", component: Project },
+        { path: "*404", component: NotFound },
+      ],
+    },
   ],
 });
 
@@ -30,7 +36,10 @@ export default function App() {
       {(props) => (
         <LanguageProvider>
           <ThemeProvider>
-            <Shell>{props.children}</Shell>
+            <NavigationTransitions />
+            <SkipLink />
+            {props.children}
+            <OverlayScrollbar />
           </ThemeProvider>
         </LanguageProvider>
       )}
@@ -38,7 +47,7 @@ export default function App() {
   );
 }
 
-function Shell(props: ParentProps) {
+function SkipLink() {
   const { language } = useLanguage();
   const content = {
     en: "Skip to content",
@@ -46,12 +55,17 @@ function Shell(props: ParentProps) {
   } satisfies Content;
 
   return (
+    <a class={styles.skipLink} href="#main">
+      {content[language()]}
+    </a>
+  );
+}
+
+/** Every page but the home page, which brings its own sky. */
+function Shell(props: ParentProps) {
+  return (
     <div class={styles.shell}>
-      <NavigationTransitions />
       <Clouds />
-      <a class={styles.skipLink} href="#main">
-        {content[language()]}
-      </a>
       <Header />
       <main class={`${shared.wrap} ${styles.page}`} id="main" tabindex="-1">
         {props.children}

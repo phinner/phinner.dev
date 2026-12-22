@@ -1,0 +1,248 @@
+/*
+ * The home page's own palette: a sky over the site's tokens. Cloud colours come in
+ * sets of top, base, edge and light, picked up by the drawings in sky/draw.ts.
+ */
+.home {
+  --sky-top: #071016;
+  --sky-mid: #0c2029;
+  --sky-low: #17434a;
+  --glow: transparent;
+  --lit: 0.6;
+  --far-cloud: 0.055;
+  --wordmark: #f0f3f6;
+
+  --near-top: #2c3c46;
+  --near-base: #1a252c;
+  --near-edge: #465761;
+  --near-light: #465a66;
+  --mid-top: #1e323b;
+  --mid-base: #10222a;
+  --mid-edge: #2b414b;
+  --mid-light: #2b4752;
+  --soft-top: #232f38;
+  --soft-base: #1c252c00;
+  --soft-light: #2b3a45;
+
+  --bank-back-top: #1b434b;
+  --bank-back-base: #143038;
+  --bank-mid-top: #25424b;
+  --bank-mid-base: #17272f;
+  --bank-mid-edge: #38545e;
+  --bank-mid-light: #305059;
+  --bank-front-top: #2f3e48;
+  --bank-front-edge: #4b5d68;
+  --bank-front-light: #3c4d58;
+  --horizon-top: #1d4d56;
+  --horizon-base: #0d2830;
+
+  /* What the front bank dissolves into: the background behind the projects. */
+  --cloudland: #1c252c;
+  --ground: #050a0f;
+
+  --tower-1: #1a524e;
+  --tower-2: #218780;
+  --tower-3: #35b0a8;
+  --tower-4: #67dad3;
+
+  position: relative;
+  background: var(--ground);
+}
+
+:global(html[data-theme="light"]) .home {
+  --sky-top: #7fcfd0;
+  --sky-mid: #aee3e0;
+  --sky-low: #e8f8f3;
+  --glow: rgb(255 255 255 / 0.34);
+  --lit: 0.95;
+  --far-cloud: 0.38;
+  --wordmark: #0b2c2c;
+
+  --near-top: #f3fbfa;
+  --near-base: #dcf1f0;
+  --near-edge: #7dbabb;
+  --near-light: #ffffff;
+  --mid-top: #f1fbfa;
+  --mid-base: #c6e8e6;
+  --mid-edge: #94cbcb;
+  --mid-light: #ffffff;
+  --soft-top: #e6f5f4;
+  --soft-base: #ffffff00;
+  --soft-light: #d9f0ee;
+
+  --bank-back-top: #d3f0ed;
+  --bank-back-base: #c2e7e5;
+  --bank-mid-top: #f0faf9;
+  --bank-mid-base: #cfeceb;
+  --bank-mid-edge: #94cbcb;
+  --bank-mid-light: #ffffff;
+  --bank-front-top: #ffffff;
+  --bank-front-edge: #7dbabb;
+  --bank-front-light: #ffffff;
+  --horizon-top: #c3e8e5;
+  --horizon-base: #d8f1ee;
+
+  --cloudland: #ffffff;
+  --ground: #0b2c2c;
+
+  --tower-1: #8fd3cc;
+  --tower-2: #54b5ac;
+  --tower-3: #2a958d;
+  --tower-4: #0f6b66;
+}
+
+.wrap {
+  width: min(100% - 2 * clamp(1.25rem, 4vw, 3.5rem), 76rem);
+  margin-inline: auto;
+}
+
+/* Clouds are added by sky/engine.ts, which only knows their box. */
+.clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.clouds > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.clouds img {
+  display: block;
+  width: 100%;
+}
+
+.far > * {
+  opacity: var(--far-cloud);
+}
+
+/* The dark end of the page, in both themes. */
+.ground {
+  --ink: #f0f3f6;
+  --ink-muted: #a9b3ba;
+  --ink-faint: #a9b3ba;
+  --accent: #41c1ba;
+  --accent-hover: #67dad3;
+  --accent-wall: #007f79;
+  --on-accent: #1d262d;
+  --line-soft: rgb(255 255 255 / 0.12);
+  --panel-sunk: #121a20;
+  --btn-hover: #222d36;
+  --btn-line: #7b858e;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+:global(html[data-theme="light"]) .ground {
+  --panel-sunk: #123a3a;
+  --btn-hover: #1a4848;
+}
+
+.work {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem);
+  background: var(--cloudland);
+}
+
+.work .clouds {
+  z-index: -2;
+}
+
+/* Clouds fade out before they reach the banks above and below. */
+.work::before,
+.work::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 10rem;
+  background: linear-gradient(to bottom, var(--cloudland) 1rem, transparent);
+  pointer-events: none;
+}
+
+.work::after {
+  inset: auto 0 0;
+  height: 13rem;
+  background: linear-gradient(to top, var(--cloudland) 2rem, transparent);
+}
+
+.work h2 {
+  margin-bottom: 1.6rem;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+
+.work section + section {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.stack {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.pair {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 52.01rem) {
+  .pair {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.more {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.4rem 0;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* Holds the skyline's place while GitHub answers, so the footer doesn't jump. */
+.pending {
+  height: 100svh;
+  background: linear-gradient(to bottom, var(--sky-mid), var(--sky-low));
+}
+
+.reach {
+  padding-block: clamp(3.5rem, 7vw, 6rem) 2.5rem;
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.invite h2 {
+  flex: 1 1 20rem;
+  max-width: 13ch;
+  font-size: clamp(2.2rem, 5.4vw, 4.75rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  color: var(--ink-muted);
+  font-size: var(--text-ui);
+}

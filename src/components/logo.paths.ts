@@ -4,7 +4,7 @@
 // strands that end cap inside the mark.
 //
 // Shared with the build-time social cards in tools/og, so the paths live here
-// rather than inline in MyLogo.
+// rather than inline in LogoMark.
 
 /** Hexagon the swirl is clipped to. */
 export const LOGO_CLIP_PATH =

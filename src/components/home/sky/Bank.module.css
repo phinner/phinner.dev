@@ -1,0 +1,23 @@
+.bank {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Matches BANK_TOP and BANK_HEIGHT in draw.ts: 32% above the box, 4% below it. */
+.strip {
+  position: absolute;
+  left: 0;
+  bottom: -4%;
+  display: flex;
+  height: 136%;
+  aspect-ratio: var(--ratio);
+  will-change: transform;
+}
+
+.strip > * {
+  display: block;
+  flex: none;
+  width: 50%;
+  height: 100%;
+}

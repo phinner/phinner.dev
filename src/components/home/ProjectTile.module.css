@@ -1,0 +1,234 @@
+/*
+ * Built like the site's buttons: a tinted face with an outline, raised over a wall.
+ * A project's colours are its class below; without one it wears the site's teal.
+ */
+.tile {
+  --depth: 9px;
+  --outline: 3px;
+  --tile-face: #11292f;
+  --tile-edge: #2fd0d6;
+  --tile-wall: #177b81;
+  --tile-ink: #e9feff;
+  --backdrop: #062a2f;
+  --backdrop-stripe: color-mix(in srgb, var(--tile-edge) 6%, var(--backdrop));
+  --tint-1: color-mix(in srgb, var(--tile-edge) 13%, var(--tile-face));
+  --tint-2: color-mix(in srgb, var(--tile-edge) 27%, var(--tile-face));
+  --tint-3: color-mix(in srgb, var(--tile-edge) 40%, var(--tile-face));
+  --tint-4: color-mix(in srgb, var(--tile-edge) 58%, var(--tile-face));
+  display: block;
+  border-radius: 1.5rem;
+  background: var(--tile-wall);
+  color: var(--tile-ink);
+  text-decoration: none;
+}
+
+.tile:hover {
+  --depth: 14px;
+}
+
+.tile:active {
+  --depth: 2px;
+}
+
+.rteam {
+  --tile-face: #2b1a1b;
+  --tile-edge: #e2604d;
+  --tile-wall: #97372a;
+  --tile-ink: #fbeeea;
+}
+
+.nohorny {
+  --tile-face: #2a1f30;
+  --tile-edge: #ff86d3;
+  --tile-wall: #a84a86;
+  --tile-ink: #fdeff8;
+  --backdrop: #2a1b2e;
+  --backdrop-stripe: #33213a;
+}
+
+:global(html[data-theme="light"]) .tile {
+  --tile-face: #e9fbfb;
+  --tile-edge: #0f7f86;
+  --tile-wall: #0f7f86;
+  --tile-ink: #06282c;
+  --backdrop: #0b3a40;
+  --backdrop-stripe: color-mix(in srgb, #2fd0d6 6%, var(--backdrop));
+}
+
+:global(html[data-theme="light"]) .rteam {
+  --tile-face: #fff1ed;
+  --tile-edge: #b93a2a;
+  --tile-wall: #b93a2a;
+  --tile-ink: #35100b;
+}
+
+:global(html[data-theme="light"]) .nohorny {
+  --tile-face: #fff0f9;
+  --tile-edge: #b83f8c;
+  --tile-wall: #b83f8c;
+  --tile-ink: #35142b;
+  --backdrop: #2a1b2e;
+  --backdrop-stripe: #33213a;
+}
+
+.face {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: var(--outline) solid var(--tile-edge);
+  border-radius: inherit;
+  background: var(--tile-face);
+  transform: translateY(calc(var(--depth) * -1));
+  transition: transform 250ms var(--ease);
+}
+
+/* The picture. Its floor stops short, so the clouds below it meet the face, not the floor. */
+.media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(15.5rem, 25vw, 21rem);
+  background: var(--tile-face);
+}
+
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 1.75rem;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--backdrop-stripe) 0 0.7rem,
+    var(--backdrop) 0.7rem 1.4rem
+  );
+}
+
+.separator {
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: 2;
+  height: 6rem;
+  pointer-events: none;
+}
+
+.plain {
+  position: absolute;
+  inset: 0 0 4.4rem;
+  display: grid;
+  place-items: center;
+}
+
+.plain img {
+  width: auto;
+  height: 66%;
+}
+
+.copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Overlaps the picture: at fractional heights a hairline of the floor would show through. */
+.media + .copy {
+  margin-top: -3px;
+  background: var(--tile-face);
+}
+
+.copy h3 {
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  line-height: 1.1;
+}
+
+.copy p {
+  max-width: 32rem;
+  font-size: var(--text-read);
+}
+
+.facts {
+  font-weight: 640;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  font: 500 0.875rem / 1.5 var(--font-mono);
+}
+
+.tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.6rem;
+  border-radius: 0.55rem;
+  background: var(--tint-1);
+  white-space: nowrap;
+}
+
+.tags svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--tile-edge);
+}
+
+.shot {
+  align-self: end;
+  height: 13.5rem;
+  margin-left: 1.5rem;
+  overflow: hidden;
+  border: solid var(--tile-edge);
+  border-width: var(--outline) 0 0 var(--outline);
+  border-radius: 1rem 0 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+@media (max-width: 34rem) {
+  .nohorny .media {
+    height: 18.5rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .separator {
+    height: 5rem;
+  }
+
+  .tags {
+    padding-top: 0.4rem;
+  }
+}
+
+@media (min-width: 52.01rem) {
+  .wide .face {
+    grid-template: none / minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .wide .shot {
+    height: clamp(14rem, 31vw, 25rem);
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  }
+}
+
+/* Keeps the tags clear of the washing machine. */
+@media (min-width: 78.01rem) {
+  .rteam .tags {
+    max-width: calc(100% - 7.9rem);
+  }
+}

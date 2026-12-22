@@ -1,0 +1,335 @@
+/* One 11 second round, shared by every animation below. */
+.scene {
+  --round: 11s;
+  position: absolute;
+  inset: 0 0 4.4rem;
+  container-type: size;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+  padding: 0 6cqw;
+}
+
+.logo {
+  flex: none;
+  width: 33cqw;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.3rem 0 #1a0f1d);
+  will-change: transform;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  gap: 3cqw;
+  padding-top: 1.9rem;
+}
+
+.block {
+  position: relative;
+  width: min(6.75rem, 15.4cqw);
+  aspect-ratio: 1;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0.35rem 0.45rem 0 #1a0f1d99;
+}
+
+.cube {
+  background-image: url("./cube.webp");
+  /* Its own layer, or every frame of the cube repaints the whole picture. */
+  will-change: transform;
+}
+
+.smiley {
+  background-image: url("./smiley.webp");
+}
+
+.unsafe {
+  background-image: url("./mosaic.svg");
+}
+
+.verdict {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5rem);
+  translate: -50%;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.35rem;
+  background: #67dad3;
+  color: #0b2c2c;
+  font: 500 0.8125rem / 1 var(--font-mono);
+  white-space: nowrap;
+}
+
+.verdict.third {
+  background: #ff8a7a;
+  color: #35100b;
+}
+
+.gone {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed #ff86d3aa;
+  border-radius: 3px;
+  color: #ff86d3;
+  opacity: 0;
+}
+
+.gone svg {
+  width: 45%;
+  height: auto;
+}
+
+.shaking {
+  position: absolute;
+  inset: 0;
+}
+
+.pieces {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.pieces i {
+  background: url("./mosaic.svg") var(--x) var(--y) / 400% 400%;
+  opacity: 0;
+}
+
+.beam {
+  position: absolute;
+  inset: 1.1rem 0 -0.8rem;
+  opacity: 0;
+}
+
+.beam::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -3.2rem;
+  width: 3.2rem;
+  border-right: 4px solid #ff86d3;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, #ff86d300, #ff86d355);
+}
+
+@container (max-width: 30rem) {
+  .stage {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.8rem 1rem 0;
+  }
+
+  .logo {
+    width: 7.2rem;
+  }
+
+  .row {
+    gap: 1rem;
+  }
+
+  .block {
+    width: 4.6rem;
+  }
+}
+
+/* Without motion the round is frozen just after the verdicts. */
+@media (prefers-reduced-motion: reduce) {
+  .cube {
+    background-image: url("./cube-still.webp");
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beam {
+    animation: beam var(--round) linear infinite;
+  }
+
+  .first {
+    animation: first var(--round) infinite;
+  }
+
+  .second {
+    animation: second var(--round) infinite;
+  }
+
+  .verdict.third {
+    animation: third var(--round) infinite;
+  }
+
+  .shaking {
+    animation: shake var(--round) infinite;
+  }
+
+  .unsafe {
+    animation: vanish var(--round) infinite;
+  }
+
+  .pieces i {
+    animation: burst var(--round) cubic-bezier(0.2, 0.7, 0.4, 1) infinite;
+  }
+
+  .gone {
+    animation: gone var(--round) infinite;
+  }
+}
+
+@keyframes beam {
+  0% {
+    transform: translateX(-4%);
+    opacity: 0;
+  }
+  2%,
+  42% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    transform: translateX(106%);
+    opacity: 0;
+  }
+}
+
+@keyframes first {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  12%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes second {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  26%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes third {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  40%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  0%,
+  48%,
+  53%,
+  100% {
+    transform: none;
+  }
+  49%,
+  51% {
+    transform: translateX(-3px);
+  }
+  50%,
+  52% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes vanish {
+  0%,
+  53% {
+    opacity: 1;
+  }
+  53.1%,
+  94% {
+    opacity: 0;
+    transform: none;
+  }
+  94.1% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  98%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes burst {
+  0%,
+  53% {
+    transform: none;
+    opacity: 0;
+  }
+  53.1% {
+    transform: none;
+    opacity: 1;
+  }
+  61%,
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+@keyframes gone {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  60%,
+  90% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}

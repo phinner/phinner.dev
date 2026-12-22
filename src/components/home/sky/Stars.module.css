@@ -1,0 +1,27 @@
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #dff6f4;
+  opacity: var(--glow);
+}
+
+:global(html[data-theme="light"]) .star {
+  display: none;
+}
+
+.twinkles {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .twinkles {
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.25;
+  }
+}

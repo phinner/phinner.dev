@@ -1,0 +1,176 @@
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 62rem);
+  /* Room for the navigation above and the cloud bank below. */
+  padding-block: 4.95rem clamp(7rem, 15vw, 12rem);
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-mid) 50%, var(--sky-low));
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 30%;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.behind,
+.gusts {
+  z-index: -1;
+}
+
+.front {
+  z-index: 2;
+}
+
+.gusts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gusts i {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  border-radius: 1rem;
+  background: var(--ink);
+  opacity: 0;
+  will-change: transform;
+}
+
+.title {
+  container-type: inline-size;
+  position: relative;
+  margin-top: auto;
+  padding-top: clamp(2.5rem, 8.5cqw, 6rem);
+  pointer-events: none;
+}
+
+.name {
+  position: relative;
+  z-index: 1;
+  margin-left: -0.075em;
+  padding-top: 0.08em;
+  color: var(--wordmark);
+  font-size: 26.3cqw;
+  line-height: 0.95;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* The logo hangs in the sky like a moon, or a sun by day. */
+.fan {
+  position: absolute;
+  right: 3.5%;
+  bottom: calc(100% - clamp(3.4rem, 14vw, 11.6rem));
+  z-index: -2;
+  width: clamp(5rem, 12.5vw, 10.5rem);
+  padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  color: var(--accent);
+  line-height: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fan::before {
+  content: "";
+  position: absolute;
+  inset: -75%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  pointer-events: none;
+}
+
+.fan svg {
+  position: relative;
+  width: 100%;
+}
+
+.fan .halo {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.halo path {
+  transform: scale(1.367);
+  transform-origin: 0.5px 0.5px;
+}
+
+:global(html[data-theme="light"]) .halo {
+  display: none;
+}
+
+.inner {
+  fill: #0b1218;
+}
+
+:global(html[data-theme="light"]) .inner {
+  fill: #ffffff;
+}
+
+.swirl {
+  transform-origin: 0.5px 0.5px;
+}
+
+.intro {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  margin-block: clamp(1.5rem, 3vw, 2.5rem) auto;
+}
+
+.copy {
+  width: fit-content;
+  max-width: 38rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.bank {
+  position: absolute;
+  inset: auto 0 -2px;
+  z-index: 4;
+  height: clamp(5rem, 10vw, 9rem);
+  pointer-events: none;
+}
+
+@media (max-width: 52rem) {
+  .sky {
+    min-height: auto;
+  }
+
+  .title {
+    margin-top: clamp(3rem, 16vw, 7rem);
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 30rem) {
+  .contacts .primary {
+    flex: 1 0 100%;
+  }
+}
