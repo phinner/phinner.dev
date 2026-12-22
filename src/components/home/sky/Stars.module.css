@@ -6,7 +6,8 @@
 }
 
 :global(html[data-theme="light"]) .star {
-  display: none;
+  /* Keeps its size, so clearStars can measure it before the night comes back. */
+  opacity: 0;
 }
 
 .twinkles {

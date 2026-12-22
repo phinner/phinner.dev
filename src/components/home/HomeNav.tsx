@@ -15,16 +15,17 @@ export function HomeNav() {
     },
   };
 
+  // An explicit target keeps the router out: the browser moves focus along with the scroll.
   return (
     <header class={styles.header}>
       <nav class={`${home.wrap} ${styles.nav}`} aria-label={content[language()].nav}>
-        <a class={styles.link} href="#work" data-clear-sky>
+        <a class={styles.link} href="#work" target="_self" data-clear-sky>
           {content[language()].work}
         </a>
-        <a class={styles.link} href="#projects" data-clear-sky>
+        <a class={styles.link} href="#projects" target="_self" data-clear-sky>
           {content[language()].projects}
         </a>
-        <a class={`${styles.link} ${styles.oss}`} href="#open-source" data-clear-sky>
+        <a class={`${styles.link} ${styles.oss}`} href="#open-source" target="_self" data-clear-sky>
           {content[language()].oss}
         </a>
         <div class={styles.toggles} data-clear-sky>

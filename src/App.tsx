@@ -55,7 +55,7 @@ function SkipLink() {
   } satisfies Content;
 
   return (
-    <a class={styles.skipLink} href="#main">
+    <a class={styles.skipLink} href="#main" target="_self">
       {content[language()]}
     </a>
   );

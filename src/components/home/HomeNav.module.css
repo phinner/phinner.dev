@@ -6,6 +6,10 @@
   letter-spacing: var(--tracking-display);
 }
 
+:global(html[data-theme="light"]) .header {
+  --accent: #0b524e;
+}
+
 .nav {
   display: flex;
   align-items: center;

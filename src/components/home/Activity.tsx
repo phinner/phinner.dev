@@ -20,7 +20,7 @@ interface Week {
 
 function weeksOf(calendar: Calendar): Week[] {
   const weeks = calendar.weeks.map(({ contributionDays }) => ({
-    start: contributionDays[0]?.date ?? "",
+    start: contributionDays[0].date,
     count: contributionDays.reduce((sum, day) => sum + day.contributionCount, 0),
   }));
   const busiest = Math.max(1, ...weeks.map((week) => week.count));
@@ -72,7 +72,6 @@ export function Activity() {
     let lastWeek = -LABEL_GAP;
     let lastSparse = -SPARSE_LABEL_GAP;
     return weeks().flatMap(({ start }, index) => {
-      if (!start) return [];
       const month = dateContent[language()].months[new Date(start).getUTCMonth()];
       if (month === lastMonth || index - lastWeek < LABEL_GAP || index > weeks().length - 3)
         return [];
@@ -89,6 +88,9 @@ export function Activity() {
   const format = createMemo(
     () => new Intl.DateTimeFormat(language(), { dateStyle: "long", timeZone: "UTC" }),
   );
+
+  const describe = (week: Week) =>
+    content[language()].week(week.count, format().format(new Date(week.start)));
 
   let city: HTMLElement | undefined;
   let stars: HTMLDivElement | undefined;
@@ -205,18 +207,15 @@ export function Activity() {
                   </>
                 }
               >
-                {(week) =>
-                  content[language()].week(week().count, format().format(new Date(week().start)))
-                }
+                {(week) => describe(week())}
               </Show>
             </Show>
           </p>
           <div ref={street}>
             <Show when={weeks().length} fallback={<div class={styles.empty} />}>
-              <div
+              <section
                 class={styles.towers}
                 style={{ "--weeks": weeks().length }}
-                role="img"
                 aria-label={content[language()].skyline}
                 onPointerLeave={(event) => {
                   if (event.pointerType === "mouse") setSelected(undefined);
@@ -226,6 +225,8 @@ export function Activity() {
                   {(week) => (
                     <div
                       class={{ [styles.tower]: true, [styles.selected]: selected() === week }}
+                      role="img"
+                      aria-label={describe(week)}
                       onPointerEnter={() => setSelected(week)}
                     >
                       <i
@@ -234,7 +235,7 @@ export function Activity() {
                     </div>
                   )}
                 </For>
-              </div>
+              </section>
             </Show>
           </div>
         </div>

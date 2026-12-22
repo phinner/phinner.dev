@@ -2,7 +2,7 @@
 // the fan: spinning it speeds the wind up, and every section feels it.
 
 import { CLOUD_MARGIN, drawCloud, type Paint } from "./draw";
-import { toImage } from "./image";
+import { paint } from "./image";
 
 export type Band = readonly [top: number, bottom: number];
 
@@ -142,16 +142,9 @@ function repaint() {
     for (const train of scene.trains) for (const cloud of train.clouds) paintCloud(cloud);
 }
 
-function paintCloud(cloud: Cloud) {
-  const { element, svg } = cloud;
-  toImage(svg, element).then((image) => {
-    if (cloud.svg === svg) element.replaceChildren(image);
-  });
-}
+const paintCloud = ({ element, svg }: Cloud) => paint(element, svg);
 
-function paintBank({ strip, svg }: Bank) {
-  toImage(svg, strip).then((image) => strip.replaceChildren(image, image.cloneNode()));
-}
+const paintBank = ({ strip, svg }: Bank) => paint(strip, svg, 2);
 
 function tick(now: number) {
   if (calm?.matches) {
