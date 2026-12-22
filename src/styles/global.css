@@ -14,7 +14,6 @@
   --accent-hover: #67dad3;
   --accent-wall: #007f79;
   --on-accent: #1d262d;
-  --signal: #fda817;
   --gloss: rgb(255 255 255 / 0.1);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: 1.5rem;
@@ -25,12 +24,6 @@
   --nav-hover: rgb(255 255 255 / 0.05);
   --btn-hover: var(--panel-hover);
   --link-wash: color-mix(in srgb, var(--accent) 16%, transparent);
-  --lv1: #1a524e;
-  --lv2: #218780;
-  --lv3: #35b0a8;
-  --lv4: #67dad3;
-  --logo: #41c1ba;
-  --logo-dark: #0b1218;
   --btn-line: #7b858e;
   /* Display face for headings, nav and buttons; text face for reading. */
   --font-display: "Momo Trust Display", "Momo Trust Display Fallback", system-ui, sans-serif;
@@ -68,17 +61,12 @@ html[data-theme="light"] {
   --accent-hover: #0f6b66;
   --accent-wall: #0b524e;
   --on-accent: #ffffff;
-  --signal: #c47f00;
   --gloss: rgb(255 255 255 / 0.25);
   --frost-page: rgb(238 242 245 / 0.6);
   --frost-sunk: rgb(244 247 249 / 0.6);
   --frost-solid: rgb(238 242 245 / 0.96);
   --nav-hover: rgb(23 128 122 / 0.12);
   --btn-hover: #e3f0ee;
-  --lv1: #a6e2dc;
-  --lv2: #6cc9c0;
-  --lv3: #3aaea5;
-  --lv4: #17807a;
   --btn-line: #5c6770;
 }
 

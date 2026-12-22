@@ -29,16 +29,6 @@ export function ArrowUpIcon(props: { class?: string }) {
   );
 }
 
-// Source: https://lucide.dev/icons/arrow-up-right
-export function ArrowUpRightIcon(props: { class?: string }) {
-  return (
-    <svg aria-hidden="true" {...LUCIDE_SVG_PROPS} class={props.class}>
-      <path d="M7 7h10v10" />
-      <path d="M7 17 17 7" />
-    </svg>
-  );
-}
-
 // Source: https://lucide.dev/icons/ban
 export function BanIcon() {
   return (

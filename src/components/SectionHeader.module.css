@@ -36,31 +36,3 @@
 .sectionHead :is(h1, h2) {
   font-size: var(--heading-2);
 }
-
-.sectionHead .sub {
-  margin-left: auto;
-  font-weight: 600;
-  font-size: var(--text-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  white-space: nowrap;
-}
-
-.sectionHead a.sub {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.sectionHead a.sub:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-@media (max-width: 40rem) {
-  .sectionHead .sub {
-    white-space: normal;
-    text-align: right;
-  }
-}
