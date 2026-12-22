@@ -139,13 +139,12 @@ html {
   overscroll-behavior: none;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
-  scrollbar-gutter: stable;
-  transition: scrollbar-color 160ms linear;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  html:not(:hover):not(:focus-within) {
-    scrollbar-color: transparent transparent;
+/* OverlayScrollbar draws one that takes no room. Without scripts, the thin one stays. */
+@media (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html {
+    scrollbar-width: none;
   }
 }
 

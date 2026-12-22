@@ -1,0 +1,50 @@
+.track {
+  position: fixed;
+  inset-block: 0.25rem;
+  right: 0;
+  z-index: 90;
+  display: none;
+  width: 0.875rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.thumb {
+  opacity: 0;
+  transition: opacity 260ms linear;
+}
+
+/* Sits over night sky, white cards and the dark footer, so it keeps its own contrast. */
+.thumb::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0.25rem;
+  width: 0.375rem;
+  border-radius: 1rem;
+  background: #7b8b95;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+  transition: width 130ms linear;
+}
+
+.track[data-visible] .thumb,
+.track:hover .thumb {
+  opacity: 0.9;
+}
+
+.track:hover .thumb::before,
+.track[data-dragging] .thumb::before {
+  width: 0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  .track {
+    display: block;
+  }
+}
+
+@media print {
+  .track {
+    display: none;
+  }
+}
