@@ -1,0 +1,75 @@
+.washer {
+  position: absolute;
+  right: 1rem;
+  bottom: -3.6rem;
+  z-index: -1;
+  height: 13rem;
+  color: var(--tint-4);
+  pointer-events: none;
+}
+
+.washer svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.body {
+  height: 100%;
+  overflow: visible;
+}
+
+.body .casing {
+  fill: var(--tint-1);
+}
+
+.body .glass {
+  fill: var(--tile-face);
+}
+
+.drum {
+  position: absolute;
+  left: 25.8%;
+  top: 30.8%;
+  width: 48.4%;
+  will-change: transform;
+}
+
+.drum .laundry {
+  fill: var(--tint-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drum {
+    animation: tumble 16s linear infinite;
+  }
+}
+
+@keyframes tumble {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 86rem) {
+  .washer {
+    bottom: -2.6rem;
+    height: 10.5rem;
+  }
+}
+
+/* No room beside the copy: it moves up next to the title. */
+@media (max-width: 78rem) {
+  .washer {
+    inset: 1.5rem 1.5rem auto auto;
+    height: 4.25rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .washer {
+    top: 1.4rem;
+    height: 3.1rem;
+  }
+}

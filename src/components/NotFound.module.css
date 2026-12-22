@@ -1,0 +1,16 @@
+.panel {
+  padding: var(--pad);
+  display: grid;
+  gap: 1rem;
+}
+
+.panel h1 {
+  font-size: var(--heading-display);
+  line-height: 1;
+}
+
+.panel p {
+  max-width: 42rem;
+  color: var(--ink-muted);
+  font-size: var(--text-lede);
+}

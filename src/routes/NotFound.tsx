@@ -1,7 +1,7 @@
 import { getRequestEvent, isServer } from "@solidjs/web";
 import { useLanguage } from "../components/LanguageProvider";
+import styles from "../components/NotFound.module.css";
 import { PageMeta } from "../components/PageMeta";
-import styles from "../components/TitleCard.module.css";
 import shared from "../styles/shared.module.css";
 
 export default function NotFound() {
@@ -25,7 +25,7 @@ export default function NotFound() {
   }
 
   return (
-    <article class={`${shared.panel} ${styles.profile}`}>
+    <article class={`${shared.panel} ${styles.panel}`}>
       <PageMeta
         title={content[language()].notFound}
         description={content[language()].notFoundBody}

@@ -1,0 +1,47 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+:global(html[data-theme="light"]) .header {
+  --accent: #0b524e;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 1.6rem);
+  padding-block: 1.1rem;
+}
+
+.link {
+  padding: 0.5rem 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.toggles {
+  margin-left: auto;
+}
+
+@media (max-width: 34rem) {
+  .link {
+    font-size: var(--text-ui);
+  }
+}
+
+/* The language switch matters more here than a third link to the same page. */
+@media (max-width: 28rem) {
+  .oss {
+    display: none;
+  }
+}

@@ -21,6 +21,7 @@ export const CalendarSchema = v.object({
               ]),
             }),
           ),
+          v.minLength(1),
           v.maxLength(7),
         ),
       }),

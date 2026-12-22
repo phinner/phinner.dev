@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 
-const LUCIDE_SVG_PROPS = {
+export const LUCIDE_SVG_PROPS = {
   xmlns: "http://www.w3.org/2000/svg",
   width: 24,
   height: 24,
@@ -13,7 +13,7 @@ const LUCIDE_SVG_PROPS = {
   "stroke-linejoin": "round",
 } satisfies JSX.SVGElementTags["svg"];
 
-const SIMPLE_ICONS_SVG_PROPS = {
+export const SIMPLE_ICONS_SVG_PROPS = {
   xmlns: "http://www.w3.org/2000/svg",
   viewBox: "0 0 24 24",
   fill: "currentColor",
@@ -29,25 +29,12 @@ export function ArrowUpIcon(props: { class?: string }) {
   );
 }
 
-// Source: https://lucide.dev/icons/arrow-up-right
-export function ArrowUpRightIcon(props: { class?: string }) {
+// Source: https://lucide.dev/icons/ban
+export function BanIcon() {
   return (
-    <svg aria-hidden="true" {...LUCIDE_SVG_PROPS} class={props.class}>
-      <path d="M7 7h10v10" />
-      <path d="M7 17 17 7" />
-    </svg>
-  );
-}
-
-// Source: https://lucide.dev/icons/building-2
-export function BuildingIcon(props: { class?: string }) {
-  return (
-    <svg aria-hidden="true" {...LUCIDE_SVG_PROPS} class={props.class}>
-      <path d="M10 12h4" />
-      <path d="M10 8h4" />
-      <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
-      <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
-      <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+    <svg aria-hidden="true" {...LUCIDE_SVG_PROPS}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M4.929 4.929 19.07 19.071" />
     </svg>
   );
 }

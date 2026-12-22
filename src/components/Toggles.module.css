@@ -1,0 +1,86 @@
+.toggles {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition:
+    color 130ms linear,
+    background-color 130ms linear;
+}
+
+.toggle:hover {
+  background: var(--nav-hover);
+  color: var(--ink);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.lang {
+  gap: 0.4rem;
+  padding: 0 0.875rem;
+  font-size: var(--text-ui);
+}
+
+.lang span {
+  position: relative;
+}
+
+.lang .on {
+  color: var(--accent);
+}
+
+.lang .on::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.1rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.theme {
+  width: 2.5rem;
+  padding: 0;
+}
+
+.theme svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.moon {
+  display: none;
+}
+
+:global(html[data-theme="light"]) .sun {
+  display: none;
+}
+
+:global(html[data-theme="light"]) .moon {
+  display: block;
+}
+
+@media (max-width: 26rem) {
+  .lang {
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+  }
+}

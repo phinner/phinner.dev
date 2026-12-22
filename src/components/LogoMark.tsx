@@ -16,7 +16,7 @@ export function LogoMark(props: LogoMarkProps) {
 
   return (
     // biome-ignore lint/a11y/noSvgWithoutTitle: Callers provide an aria label or use the mark decoratively.
-    <svg {...svgProps} viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1 1" {...svgProps} xmlns="http://www.w3.org/2000/svg">
       <defs>
         <clipPath id={clipId()} clipPathUnits="userSpaceOnUse">
           <path d={LOGO_CLIP_PATH} />
